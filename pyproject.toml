@@ -1,0 +1,44 @@
+[project]
+name = "llm-prompt-lint"
+version = "0.1.0"
+description = "Lint, score, and diff LLM system prompts from the llm CLI"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "Hadi Farhat" }
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "llm",
+    "click",
+    "pyyaml",
+]
+keywords = [
+    "llm",
+    "prompt",
+    "lint",
+    "quality",
+    "testing",
+    "ai",
+    "prompt-engineering",
+]
+
+[project.urls]
+Homepage = "https://github.com/HadiFrt20/llm-prompt-lint"
+Repository = "https://github.com/HadiFrt20/llm-prompt-lint"
+Issues = "https://github.com/HadiFrt20/llm-prompt-lint/issues"
+
+[project.entry-points.llm]
+prompt_lint = "llm_prompt_lint"
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
