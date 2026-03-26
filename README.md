@@ -2,6 +2,8 @@
 
 An [LLM](https://llm.datasette.io/) plugin that adds prompt linting, quality scoring, and semantic diffing.
 
+![demo](./assets/demo-overview.gif)
+
 ## Installation
 
 ```bash
@@ -15,6 +17,8 @@ llm install llm-prompt-lint
 ```bash
 llm prompt-lint my-agent.prompt
 ```
+
+![lint](./assets/demo-lint.gif)
 
 8 built-in rules:
 
@@ -31,7 +35,7 @@ llm prompt-lint my-agent.prompt
 
 ```bash
 llm prompt-lint agent.prompt --severity error   # errors only
-llm prompt-lint agent.prompt --json              # JSON output
+llm prompt-lint agent.prompt --json              # JSON output for CI
 ```
 
 ### `llm prompt-score` — Quality score
@@ -40,14 +44,21 @@ llm prompt-lint agent.prompt --json              # JSON output
 llm prompt-score my-agent.prompt
 ```
 
-```
-    Structure      ████████████████░░░░  16/20
-    Specificity    █████████████████░░░  17/20
-    Examples       ████████░░░░░░░░░░░░   8/20
-    Safety         ████████████████████  20/20
-    Completeness   ████████████████░░░░  16/20
+![score](./assets/demo-score.gif)
 
-    Total: 77/100  Grade: B
+0-100 across 5 dimensions:
+
+| Dimension | What it measures |
+|-----------|-----------------|
+| **Structure** | Frontmatter, named sections, logical ordering |
+| **Specificity** | No vague language, numeric constraints, absolute rules |
+| **Examples** | 2+ examples, consistent format |
+| **Safety** | Injection guard, guardrails, forbidden topics |
+| **Completeness** | Has persona, constraints, format, and examples |
+
+Use as a CI quality gate:
+```bash
+llm prompt-score agent.prompt --json | jq '.total >= 70'
 ```
 
 ### `llm prompt-diff` — Semantic diff
@@ -56,13 +67,9 @@ llm prompt-score my-agent.prompt
 llm prompt-diff v1.prompt v2.prompt
 ```
 
-Matches sections by type, classifies changes, rates impact:
+![diff](./assets/demo-diff.gif)
 
-```
-    − Keep responses under 150 words.
-    + Keep responses under 100 words.
-        ╰─ 150 → 100 words   high
-```
+Not a line-by-line text diff. Matches sections by type, classifies changes (added/removed/tightened/relaxed), and rates impact.
 
 ## The `.prompt` file format
 
@@ -88,11 +95,11 @@ User: My export is broken → Agent: I see the issue...
 Respond in plain text.
 ```
 
-Also works on plain text files — just paste your system prompt.
+Also works on plain text files — just pass your system prompt.
 
 ## Related
 
-Built on the same analysis engine as [promptdiff](https://github.com/HadiFrt20/promptdiff), a standalone CLI for prompt quality management.
+Built on the same analysis engine as [promptdiff](https://github.com/HadiFrt20/promptdiff), a standalone CLI with 16 commands including Claude Code hook integration, MLflow tracking, prompt composition, and A/B testing.
 
 ## License
 
